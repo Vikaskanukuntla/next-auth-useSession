@@ -1,7 +1,7 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
-import GithubProvider from "next-auth/providers/github";
+// import GoogleProvider from "next-auth/providers/google";
+// import GithubProvider from "next-auth/providers/github";
 
 
 const handler = NextAuth({
@@ -13,8 +13,11 @@ const handler = NextAuth({
                 password : {label : "password" , type:"password"}
             },
             async authorize(credentials , req) {
-                const username = credentials?.username
+                const username = credentials?.username;
                 const password = credentials?.password;
+                console.log(username)
+                console.log(password)
+                console.log(req)
                 
                 const user = {
                     name : "vikas",
@@ -29,16 +32,15 @@ const handler = NextAuth({
                 }
             }
 
-        }) , 
-        
-        GoogleProvider({
-            clientId : "xxxx",
-            clientSecret : "ascdddc"
-        }) , 
-        GithubProvider({
-            clientId : "xxxx",
-            clientSecret : "ascdddc"
-        }) , 
+        })        
+        // GoogleProvider({
+        //     clientId : "xxxx",
+        //     clientSecret : "ascdddc"
+        // }) , 
+        // GithubProvider({
+        //     clientId : "xxxx",
+        //     clientSecret : "ascdddc"
+        // }) , 
 
 
     ]
